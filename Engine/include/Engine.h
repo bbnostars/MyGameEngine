@@ -7,12 +7,12 @@
 namespace MyEngine 
 {
 
-    class  Engine 
+    class Engine 
     {
     private:
         bool isRunning = true;
         std::string userInput;
-        Player player{ 3, 0, glm::ivec2{5, 7} };
+        Player player{ 3, 0, hardcoded_actors.back().position };
         Camera camera{ player.getPosition(), {13, 9} };
 
         void Input();

@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "glm/vec2.hpp"
 #include <string>
+#include "MapHelper.h"
 
 namespace MyEngine
 {
@@ -9,7 +10,7 @@ namespace MyEngine
     private:
         int health = 100;
         int score = 0;
-        glm::ivec2 position{ 0, 0 };
+        glm::ivec2 position{ hardcoded_actors.back().position };
 
     public:
         Player() = default;
