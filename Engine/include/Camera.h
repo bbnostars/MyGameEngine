@@ -13,11 +13,15 @@ namespace MyEngine
         Size cameraSize;
 
         void SetCameraRenderViewProperly(glm::ivec2& startRenderPos, glm::ivec2& endRenderPos) const;
-        void ShowNearbyDialogue() const;
-        void ShowContactDialogue() const;
-        void PutActorsOnHardcodedMap(char currentMap[][HARDCODED_MAP_WIDTH + 1], 
-                                      int rows, 
-                                      const glm::ivec2& playerPosition) const;
+        void PutActorsOnHardcodedMap(char currentMap[][HARDCODED_MAP_WIDTH + 1],
+                                     int rows,
+                                     const glm::ivec2& playerPosition) const;
+        void ShowDialogue(char currentMap[][HARDCODED_MAP_WIDTH + 1],
+                          int rows,
+                          const glm::ivec2& playerPosition) const;
+        void ShowNearbyDialogue(const Actor& nearByActor) const;
+        void ShowContactDialogue(const Actor& contactActor) const;
+        
     public:
         ENGINE_API Camera(
             const glm::ivec2& initialPosition = glm::ivec2(19, 15),
@@ -41,8 +45,6 @@ namespace MyEngine
         ENGINE_API void SetCameraSize(const Size& newSize) { cameraSize = newSize; }
         ENGINE_API void SetCameraSize(int width, int height) { cameraSize = Size{width, height}; }
 
-        ENGINE_API void DrawCameraView(const glm::ivec2& playerPosition) const;
-
-        void ShowDialogue() const;
+        ENGINE_API void DrawCameraViewAndShowDialogue(const glm::ivec2& playerPosition) const;
     };
 }

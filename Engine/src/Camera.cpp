@@ -9,7 +9,7 @@ namespace MyEngine
     {
     }
 
-    void Camera::DrawCameraView(const glm::ivec2& playerPosition) const
+    void Camera::DrawCameraViewAndShowDialogue(const glm::ivec2& playerPosition) const
     {
         glm::ivec2 startRenderPos = GetTopLeftPos();
         glm::ivec2 endRenderPos = GetBottomRightPos();
@@ -24,7 +24,7 @@ namespace MyEngine
         // 此处同时处理玩家和其他角色，注意玩家角色单独处理
         PutActorsOnHardcodedMap(currentMap, HARDCODED_MAP_HEIGHT, playerPosition);
 
-        // 注意边界是小于等于号
+        // 绘制当前地图注意边界是小于等于号
         for (int y = startRenderPos.y; y <= endRenderPos.y; ++y)
         {
             for (int x = startRenderPos.x; x <= endRenderPos.x; ++x)
@@ -33,6 +33,9 @@ namespace MyEngine
             }
             std::cout << std::endl;
         }
+
+        // 显示对话
+        ShowDialogue(currentMap, HARDCODED_MAP_HEIGHT, playerPosition);
     }
 
     void Camera::PutActorsOnHardcodedMap(char currentMap[][HARDCODED_MAP_WIDTH + 1], 
@@ -71,19 +74,33 @@ namespace MyEngine
         }
     }
 
-    void Camera::ShowDialogue() const
+    void Camera::ShowDialogue(char currentMap[][HARDCODED_MAP_WIDTH + 1],
+                              int rows,
+                              const glm::ivec2& playerPosition) const
     {
-        ShowNearbyDialogue();
-        ShowContactDialogue();
+        for (size_t i = 0; i + 1 < hardcoded_actors.size(); ++i) // 排除最后一个玩家角色，因为我用player类单独处理其数据了
+        {
+            const glm::ivec2& actorPos = hardcoded_actors[i].position;
+            if (actorPos == playerPosition)
+                ShowContactDialogue(hardcoded_actors[i]);
+            if (std::abs(actorPos.x - playerPosition.x) <= 1 && std::abs(actorPos.y - playerPosition.y) <= 1)
+                ShowNearbyDialogue(hardcoded_actors[i]);
+        }
     }
     
-    void Camera::ShowNearbyDialogue() const
+    // 玩家周围上下左右斜上斜下8格有npc的话就会触发的npc对话
+    void Camera::ShowNearbyDialogue(const Actor& nearByActor) const
     {
-
+        if (nearByActor.nearby_dialogue.empty())
+            return;
+        std::cout << nearByActor.nearby_dialogue << std::endl;
     }
 
-    void Camera::ShowContactDialogue() const
+    // 玩家站在npc上面会触发的npc对话
+    void Camera::ShowContactDialogue(const Actor& contactActor) const
     {
-
+        if (contactActor.nearby_dialogue.empty())
+            return;
+        std::cout << contactActor.contact_dialogue << std::endl;
     }
 }

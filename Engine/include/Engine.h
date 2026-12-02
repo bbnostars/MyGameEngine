@@ -20,7 +20,6 @@ namespace MyEngine
         void Update();
         void Init();
         void InitialRender();
-        void DrawCameraView();
         void HandleUserInput();
     public:
         ENGINE_API Engine();

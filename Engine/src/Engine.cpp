@@ -18,7 +18,7 @@ namespace MyEngine
 
     void Engine::InitialRender()
     {
-        camera.DrawCameraView(player.GetPosition());
+        camera.DrawCameraViewAndShowDialogue(player.GetPosition());
     }
 
     void Engine::Run() 
@@ -67,9 +67,7 @@ namespace MyEngine
 
     void Engine::Render()
     {
-        camera.DrawCameraView(player.GetPosition());
-
-        camera.ShowDialogue();
+        camera.DrawCameraViewAndShowDialogue(player.GetPosition());
 
         std::cout << "health : " << player.GetHealth() << ", score : " << player.GetScore() << std::endl;
     }
