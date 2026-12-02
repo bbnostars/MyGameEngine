@@ -13,7 +13,7 @@ namespace MyEngine
         bool isRunning = true;
         std::string userInput;
         Player player{ 3, 0, hardcoded_actors.back().position };
-        Camera camera{ player.getPosition(), {13, 9} };
+        Camera camera{ player.GetPosition(), {13, 9} };
 
         void Input();
         void Render();
@@ -21,7 +21,7 @@ namespace MyEngine
         void Init();
         void InitialRender();
         void DrawCameraView();
-
+        void HandleUserInput();
     public:
         ENGINE_API Engine();
 

@@ -18,7 +18,7 @@ namespace MyEngine
 
     void Engine::InitialRender()
     {
-        camera.DrawCameraView(player.getPosition());
+        camera.DrawCameraView(player.GetPosition());
     }
 
     void Engine::Run() 
@@ -42,6 +42,13 @@ namespace MyEngine
 
     void Engine::Update()
     {
+        HandleUserInput();
+
+        std::cout << "health : " << player.GetHealth() << ", score : " << player.GetScore() << std::endl;
+    }
+
+    void Engine::HandleUserInput()
+    {
         if (userInput == "quit")
         {
             isRunning = false;
@@ -50,18 +57,20 @@ namespace MyEngine
         {
             // 因为硬编码地图四周都有墙，如果玩家不会越界且相机是跟随玩家的，那只需要检查玩家是否越界，相机不用检查
             glm::ivec2 playerPos = player.Move(userInput);
-            camera.setCenterPos(playerPos);
+            camera.SetCenterPos(playerPos);
         }
         else
         {
             std::cout << "Invalid input. Please try again." << std::endl;
         }
-
-        std::cout << "health : " << player.getHealth() << ", score : " << player.getScore() << std::endl;
     }
 
     void Engine::Render()
     {
-        camera.DrawCameraView(player.getPosition());
+        camera.DrawCameraView(player.GetPosition());
+
+        camera.ShowDialogue();
+
+        std::cout << "health : " << player.GetHealth() << ", score : " << player.GetScore() << std::endl;
     }
 }

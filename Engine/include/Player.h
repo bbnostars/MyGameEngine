@@ -18,14 +18,14 @@ namespace MyEngine
         Player(int health, int score, const glm::ivec2& position) : 
             health(health), score(score), position(position) {}
 
-        int getHealth() const { return health; }
-        void setHealth(int h) { health = h; }
+        int GetHealth() const { return health; }
+        void SetHealth(int h) { health = h; }
 
-        int getScore() const { return score; }
-        void setScore(int s) { score = s; }
+        int GetScore() const { return score; }
+        void SetScore(int s) { score = s; }
 
-        glm::ivec2 getPosition() const { return position; }
-        void setPosition(const glm::ivec2& position)
+        glm::ivec2 GetPosition() const { return position; }
+        void SetPosition(const glm::ivec2& position)
         {
             this->position = position;
         }
