@@ -1,10 +1,11 @@
 ﻿#pragma once
+#include "EngineExport.h"
 
 namespace MyEngine
 {
-    struct Size
+    struct ENGINE_API Size
     {
-        int height;
         int width;
+        int height;
     };
 }

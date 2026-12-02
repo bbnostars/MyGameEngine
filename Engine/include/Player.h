@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "glm/vec2.hpp"
+#include <string>
 
 namespace MyEngine
 {
@@ -8,12 +9,12 @@ namespace MyEngine
     private:
         int health = 100;
         int score = 0;
-        glm::vec2 position{ 0.0f, 0.0f };
+        glm::ivec2 position{ 0, 0 };
 
     public:
         Player() = default;
 
-        Player(int health, int score, const glm::vec2& position) : 
+        Player(int health, int score, const glm::ivec2& position) : 
             health(health), score(score), position(position) {}
 
         int getHealth() const { return health; }
@@ -22,10 +23,14 @@ namespace MyEngine
         int getScore() const { return score; }
         void setScore(int s) { score = s; }
 
-        glm::vec2 getPosition() const { return position; }
-        void setPosition(const glm::vec2& position)
+        glm::ivec2 getPosition() const { return position; }
+        void setPosition(const glm::ivec2& position)
         {
             this->position = position;
         }
+
+        glm::ivec2 Move(const std::string& direction);
+
+        bool IsValidPosition(const glm::ivec2& position) const;
     };
 }

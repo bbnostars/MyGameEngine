@@ -11,12 +11,16 @@ namespace MyEngine
     {
     private:
         bool isRunning = true;
-        Camera camera{};
-        Player player{ 3, 0, glm::vec2{5.0f, 7.0f} };
+        std::string userInput;
+        Player player{ 3, 0, glm::ivec2{5, 7} };
+        Camera camera{ player.getPosition(), {13, 9} };
 
         void Input();
         void Render();
         void Update();
+        void Init();
+        void InitialRender();
+        void DrawCameraView();
 
     public:
         ENGINE_API Engine();
