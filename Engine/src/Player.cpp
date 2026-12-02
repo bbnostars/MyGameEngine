@@ -39,13 +39,16 @@ namespace MyEngine
         //判断是否在地图内，以及是否撞墙
         if (position.x < 0 || position.x >= HARDCODED_MAP_WIDTH ||
             position.y < 0 || position.y >= HARDCODED_MAP_HEIGHT)
-        {
             return false;
-        }
 
         if (hardcoded_map[position.y][position.x] == 'b')
-        {
             return false;
+
+        // 和NPC碰撞检测
+        for (size_t i = 0; i + 1 < hardcoded_actors.size(); ++i) // 排除最后一个玩家角色，因为我用player类单独处理其数据了
+        {
+            if (position == hardcoded_actors[i].position && hardcoded_actors[i].blocking)
+                return false;
         }
 
         return true;
