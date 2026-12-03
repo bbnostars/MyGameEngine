@@ -21,6 +21,7 @@ namespace MyEngine
         void Init();
         void InitialRender();
         void HandleUserInput();
+        void UpdateNPCPos();
     public:
         ENGINE_API Engine();
 

@@ -1,6 +1,7 @@
 ﻿add_library(Engine SHARED)
 
 target_compile_definitions(Engine PRIVATE ENGINE_EXPORT)
+target_compile_definitions(Engine PUBLIC GLM_ENABLE_EXPERIMENTAL)
 
 target_sources(Engine
   PRIVATE
