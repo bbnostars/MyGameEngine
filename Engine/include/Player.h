@@ -2,27 +2,25 @@
 #include "glm/vec2.hpp"
 #include <string>
 #include "MapHelper.h"
+#include "Physics.h"
 
 namespace MyEngine
 {
-    class Player
+    class Player : public Actor
     {
     private:
-        int health = 100;
-        int score = 0;
-        glm::ivec2 position{ hardcoded_actors.back().position };
+        int _health;
+        int _score;
 
     public:
-        Player() = default;
+        Player();
+        ~Player() override = default;
 
-        Player(int health, int score, const glm::ivec2& position) : 
-            health(health), score(score), position(position) {}
+        int GetHealth() const { return _health; }
+        void SetHealth(int h) { _health = h; }
 
-        int GetHealth() const { return health; }
-        void SetHealth(int h) { health = h; }
-
-        int GetScore() const { return score; }
-        void SetScore(int s) { score = s; }
+        int GetScore() const { return _score; }
+        void SetScore(int s) { _score = s; }
 
         glm::ivec2 GetPosition() const { return position; }
         void SetPosition(const glm::ivec2& position)
@@ -30,8 +28,8 @@ namespace MyEngine
             this->position = position;
         }
 
-        glm::ivec2 Move(const std::string& direction);
+        glm::ivec2 Move(const std::string& direction, const Physics& physics);
 
-        bool IsValidPosition(const glm::ivec2& position) const;
+        bool IsValidPosition(const glm::ivec2& position, const Physics& physics) const;
     };
 }

@@ -8,6 +8,11 @@ target_sources(Engine
     src/Engine.cpp
     src/Camera.cpp
     src/Player.cpp
+    src/Scene.cpp
+    src/InputMgr.cpp
+    src/Physics.cpp
+    src/Renderer.cpp
+    include/math/AABB.cpp
 
   PUBLIC
     FILE_SET HEADERS
@@ -18,7 +23,14 @@ target_sources(Engine
       include/EngineExport.h
       include/Camera.h 
       include/types/Size.h 
-      include/Player.h)
+      include/types/MapSizeType.h
+      include/math/AABB.h
+      include/Player.h
+      include/Scene.h 
+      include/InputMgr.h 
+      include/Physics.h 
+      include/Renderer.h 
+)
 
 target_link_libraries(Engine
   PUBLIC

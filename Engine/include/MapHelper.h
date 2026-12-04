@@ -25,6 +25,7 @@ public:
 	}
 
 	Actor() {}
+    virtual ~Actor() = default;
 };
 
 const std::string game_start_message = "January 2024- East Lansing, MI.\n\

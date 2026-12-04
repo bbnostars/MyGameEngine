@@ -2,7 +2,11 @@
 #include "EngineExport.h"
 #include "Camera.h"
 #include "Player.h"
+#include "Scene.h"
+#include "InputMgr.h"
 #include "glm/vec2.hpp"
+#include "Physics.h"
+#include "Renderer.h"
 
 namespace MyEngine 
 {
@@ -10,21 +14,16 @@ namespace MyEngine
     class Engine 
     {
     private:
-        bool isRunning = true;
-        std::string userInput;
-        Player player{ 3, 0, hardcoded_actors.back().position };
-        Camera camera{ player.GetPosition(), {13, 9} };
+        bool _isRunning;
+        bool _isInitialized;
 
-        void Input();
-        void Render();
-        void Update();
-        void Init();
-        void InitialRender();
-        void HandleUserInput();
-        void UpdateNPCPos();
+        Scene _scene;
+        InputMgr _inputMgr;
+        Physics _physics;
+        Renderer _renderer;
     public:
         ENGINE_API Engine();
-
+        ENGINE_API bool Init();
         ENGINE_API void Run();
         
     };
