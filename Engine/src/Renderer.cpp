@@ -1,11 +1,11 @@
 ﻿#include "Renderer.h"
-#include "types/MapSizeType.h"
 #include "math/AABB.h"
 
 namespace MyEngine
 {
     Renderer::Renderer() : _camera(glm::ivec2(0, 0), { 13, 9 })
     {
+        std::memcpy(_currentMap, hardcoded_map, sizeof(hardcoded_map));
     }
 
     glm::ivec2 Renderer::WorldToScreenTranslate(const glm::ivec2& worldPos) const
@@ -17,7 +17,7 @@ namespace MyEngine
     {
         UpdateCurrentMap(scene);
         RenderGraph(scene);
-        ShowDialogue(scene.GetPlayer().GetPosition());
+        ShowDialogue(scene);
         ShowPlayerStatus(scene);
     }
 
@@ -125,15 +125,19 @@ namespace MyEngine
         _currentMap[scene.GetPlayer().position.y][scene.GetPlayer().position.x] = 'p'; // 玩家角色单独处理
     }
 
-    void Renderer::ShowDialogue(const glm::ivec2& playerPosition) const
+    void Renderer::ShowDialogue(const Scene& scene) const
     {
-        for (size_t i = 0; i < hardcoded_actors.size(); ++i)
+        int contactActorIndex = scene.GetContactActorIndexThisFrame();
+        if (contactActorIndex >= 0 && contactActorIndex < (int)hardcoded_actors.size())
+            ShowContactDialogue(hardcoded_actors[scene.GetContactActorIndexThisFrame()]);
+
+        const std::vector<int>& nearbyActorIndexVector = scene.GetNearbyActorIndexVectorThisFrame();
+        if (!nearbyActorIndexVector.empty())
         {
-            const glm::ivec2& actorPos = hardcoded_actors[i].position;
-            if (actorPos == playerPosition)
-                ShowContactDialogue(hardcoded_actors[i]);
-            if (std::abs(actorPos.x - playerPosition.x) <= 1 && std::abs(actorPos.y - playerPosition.y) <= 1)
-                ShowNearbyDialogue(hardcoded_actors[i]);
+            for (auto& nearbyActorIndex : nearbyActorIndexVector)
+            {
+                ShowNearbyDialogue(hardcoded_actors[nearbyActorIndex]);
+            }
         }
     }
 

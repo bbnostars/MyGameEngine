@@ -4,7 +4,7 @@
 
 namespace MyEngine 
 {
-
+    
     Engine::Engine() : _scene(), _inputMgr(), _physics(), _renderer()
     {
         _isRunning = true;
@@ -33,7 +33,21 @@ namespace MyEngine
 
             _scene.Update(_physics, _inputMgr.GetUserInput());
             _renderer.Update(_scene);
+
+            if (GameIsOver())
+            {
+                _isRunning = false;
+                std::cout << game_over_bad_message;
+            }
         }
-        std::cout << game_over_bad_message;
+    }
+
+    bool Engine::GameIsOver()
+    {
+        if (_scene.GetPlayer().GetHealth() <= 0)
+            return true;
+
+
+        return false;
     }
 }

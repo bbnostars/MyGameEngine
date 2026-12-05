@@ -19,7 +19,7 @@ namespace MyEngine
         bool SetCameraRenderViewProperly(glm::ivec2& startRenderPos, glm::ivec2& endRenderPos) const;
         void RenderGraph(const Scene& scene);
         void ShowPlayerStatus(const Scene& scene) const;
-        void ShowDialogue(const glm::ivec2& playerPosition) const;
+        void ShowDialogue(const Scene& scene) const;
         void ShowNearbyDialogue(const Actor& nearByActor) const;
         void ShowContactDialogue(const Actor& contactActor) const;
     public:

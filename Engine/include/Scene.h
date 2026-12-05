@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "MapHelper.h"
 #include "Player.h"
-#include "types/MapSizeType.h"
 #include "Physics.h"
 #include <string>
 
@@ -11,11 +10,17 @@ namespace MyEngine
     {
     private:
         Player _player;
+        std::vector<int> nearbyActorIndexThisFrame;
+        int contactActorIndexThisFrame;
+
+        void MoveNPC(const Physics& physics) const;
+        void CalculateNearByAndContactActor();
     public:
         Scene();
         void Update(const Physics& physics, const std::string& userInput);
-        void MoveNPC(const Physics& physics);
 
         const Player& GetPlayer() const { return _player; }
+        const std::vector<int>& GetNearbyActorIndexVectorThisFrame() const { return nearbyActorIndexThisFrame; }
+        int GetContactActorIndexThisFrame() const { return contactActorIndexThisFrame; }
     };
 }

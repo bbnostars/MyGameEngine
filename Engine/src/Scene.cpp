@@ -1,12 +1,12 @@
 ﻿#include "Scene.h"
 #include "MapHelper.h"
-#include "types/MapSizeType.h"
 #include <unordered_set>
+// 此处是为了让ivec2放入unordered_set里引入的头文件
 #include <glm/gtx/hash.hpp>
 
 namespace MyEngine
 {
-    Scene::Scene() : _player()
+    Scene::Scene() : _player(), nearbyActorIndexThisFrame{}, contactActorIndexThisFrame(-1)
     {
     }
 
@@ -14,11 +14,12 @@ namespace MyEngine
     {
         // 因为硬编码地图四周都有墙，如果玩家不会越界且相机是跟随玩家的，那只需要检查玩家是否越界，相机不用检查
         _player.Move(userInput, physics);
-
         MoveNPC(physics);
+
+        CalculateNearByAndContactActor();
     }
 
-    void Scene::MoveNPC(const Physics& physics)
+    void Scene::MoveNPC(const Physics& physics) const
     {
         // 记录所有npc当前位置
         std::unordered_set<glm::ivec2> actorPositionsSet{};
@@ -54,6 +55,22 @@ namespace MyEngine
                 actorPositionsSet.insert(newActorPos);
                 it->position = newActorPos;
             }
+        }
+    }
+
+    void Scene::CalculateNearByAndContactActor()
+    {
+        // 先清空容器
+        nearbyActorIndexThisFrame.clear();
+        // 遍历除玩家外的所有npc找出临近的和与npc在同一格的npc并缓存。
+        // 此逻辑发生在玩家和npc位移更新后
+        for (size_t i = 0; i < hardcoded_actors.size(); ++i)
+        {
+            const glm::ivec2& actorPos = hardcoded_actors[i].position;
+            if (actorPos == _player.position)
+                contactActorIndexThisFrame = (int)i;
+            if (std::abs(actorPos.x - _player.position.x) <= 1 && std::abs(actorPos.y - _player.position.y) <= 1)
+                nearbyActorIndexThisFrame.push_back((int)i);
         }
     }
 }

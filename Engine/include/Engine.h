@@ -21,6 +21,7 @@ namespace MyEngine
         InputMgr _inputMgr;
         Physics _physics;
         Renderer _renderer;
+        bool GameIsOver();
     public:
         ENGINE_API Engine();
         ENGINE_API bool Init();
