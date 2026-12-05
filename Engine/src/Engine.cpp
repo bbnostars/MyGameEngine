@@ -28,6 +28,7 @@ namespace MyEngine
             if (_inputMgr.GetUserInput() == "quit")
             {
                 _isRunning = false;
+                std::cout << game_over_bad_message;
                 break;
             }
 
