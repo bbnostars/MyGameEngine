@@ -30,7 +30,7 @@ target_sources(Engine
       include/InputMgr.h 
       include/Physics.h 
       include/Renderer.h 
-)
+      include/enum/GameStatus.h)
 
 target_link_libraries(Engine
   PUBLIC

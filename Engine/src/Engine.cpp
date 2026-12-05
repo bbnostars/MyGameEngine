@@ -34,20 +34,26 @@ namespace MyEngine
             _scene.Update(_physics, _inputMgr.GetUserInput());
             _renderer.Update(_scene);
 
-            if (GameIsOver())
-            {
-                _isRunning = false;
-                std::cout << game_over_bad_message;
-            }
+            HandleGameStatus();
         }
     }
 
-    bool Engine::GameIsOver()
+    void Engine::HandleGameStatus()
     {
-        if (_scene.GetPlayer().GetHealth() <= 0)
-            return true;
-
-
-        return false;
+        switch (_scene.GetGameStatus())
+        {
+        case GameStatus::Running:
+            break;
+        case GameStatus::Win:
+            _isRunning = false;
+            std::cout << game_over_good_message;
+            break;
+        case GameStatus::Lose:
+            _isRunning = false;
+            std::cout << game_over_bad_message;
+            break;
+        default:
+            break;
+        }
     }
 }

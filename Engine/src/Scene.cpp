@@ -6,17 +6,24 @@
 
 namespace MyEngine
 {
-    Scene::Scene() : _player(), nearbyActorIndexThisFrame{}, contactActorIndexThisFrame(-1)
+    Scene::Scene() :
+        _player(),
+        _nearbyActorIndexThisFrame{},
+        _scoreUpChance(hardcoded_actors.size(), true),
+        _gameStatus(GameStatus::Running)
     {
     }
 
     void Scene::Update(const Physics& physics, const std::string& userInput)
     {
-        // 因为硬编码地图四周都有墙，如果玩家不会越界且相机是跟随玩家的，那只需要检查玩家是否越界，相机不用检查
         _player.Move(userInput, physics);
         MoveNPC(physics);
 
-        CalculateNearByAndContactActor();
+        CalculateNearByAndContactActorIndex();
+
+        // 根据出现的对话更新玩家生命值，得分和游戏胜利信息
+        CalculatePlayerAndGameStatus();
+
     }
 
     void Scene::MoveNPC(const Physics& physics) const
@@ -58,19 +65,102 @@ namespace MyEngine
         }
     }
 
-    void Scene::CalculateNearByAndContactActor()
+    void Scene::CalculateNearByAndContactActorIndex()
     {
-        // 先清空容器
-        nearbyActorIndexThisFrame.clear();
+        // 先重置状态
+        _nearbyActorIndexThisFrame.clear();
+        _contactActorIndexThisFrame = -1;
         // 遍历除玩家外的所有npc找出临近的和与npc在同一格的npc并缓存。
         // 此逻辑发生在玩家和npc位移更新后
         for (size_t i = 0; i < hardcoded_actors.size(); ++i)
         {
             const glm::ivec2& actorPos = hardcoded_actors[i].position;
             if (actorPos == _player.position)
-                contactActorIndexThisFrame = (int)i;
+                _contactActorIndexThisFrame = (int)i;
             if (std::abs(actorPos.x - _player.position.x) <= 1 && std::abs(actorPos.y - _player.position.y) <= 1)
-                nearbyActorIndexThisFrame.push_back((int)i);
+                _nearbyActorIndexThisFrame.push_back((int)i);
         }
+
+
+    }
+
+    const std::vector<int>& Scene::TryGetNearbyActorIndexVectorThisFrame(bool& valid) const
+    {
+        valid = (!_nearbyActorIndexThisFrame.empty());
+
+        return _nearbyActorIndexThisFrame;
+    }
+
+    int Scene::TryGetContactActorIndexThisFrame(bool& valid) const
+    {
+        if (_contactActorIndexThisFrame >= 0 && _contactActorIndexThisFrame < (int)hardcoded_actors.size())
+            valid = true;
+        else
+            valid = false;
+
+        return _contactActorIndexThisFrame;
+    }
+
+    void Scene::CalculatePlayerAndGameStatus()
+    {
+        HandleContactDialogueMsg();
+        HandleNearbyDialogueMsg();
+    }
+
+    void Scene::HandleContactDialogueMsg()
+    {
+        bool valid;
+        int actorIndex = TryGetContactActorIndexThisFrame(valid);
+        if (valid)
+            HandleMsg(hardcoded_actors[actorIndex].contact_dialogue, actorIndex);
+    }
+
+    void Scene::HandleNearbyDialogueMsg()
+    {
+        bool valid;
+        TryGetNearbyActorIndexVectorThisFrame(valid);
+        if (valid)
+        {
+            for (auto& nearbyActorIndex : _nearbyActorIndexThisFrame)
+            {
+                HandleMsg(hardcoded_actors[nearbyActorIndex].nearby_dialogue, nearbyActorIndex);
+            }
+        }
+    }
+
+    void Scene::HandleMsg(const std::string& dialogue, size_t actorIndex)
+    {
+        if (ContainsMsg(dialogue, _scoreUpMsg) && _scoreUpChance[actorIndex])
+        {
+            // 这里先硬编码成1，因为目前得分只有1
+            _player.IncreaseScore(1);
+            _scoreUpChance[actorIndex] = false; // 只能从每个npc获得一次得分
+        }
+
+        if (ContainsMsg(dialogue, _gameOverMsg))
+        {
+            _gameStatus = GameStatus::Lose;
+            return; //如果游戏失败不要触发扣减生命值
+        }
+
+        if (ContainsMsg(dialogue, _healthDownMsg))
+        {
+            // 这里先硬编码成1，因为目前伤害只有1
+            _player.TakeDamage(1);
+            if (_player.GetHealth() <= 0)
+                _gameStatus = GameStatus::Lose;
+            return;
+        }
+
+        if (ContainsMsg(dialogue, _youWinMsg))
+        {
+            _gameStatus = GameStatus::Win;
+        }
+
+    }
+
+    bool Scene::ContainsMsg(const std::string& dialogue, const std::string& msg) const
+    {
+        return dialogue.find(msg) != std::string::npos;
     }
 }

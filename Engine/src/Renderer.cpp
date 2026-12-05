@@ -127,12 +127,14 @@ namespace MyEngine
 
     void Renderer::ShowDialogue(const Scene& scene) const
     {
-        int contactActorIndex = scene.GetContactActorIndexThisFrame();
-        if (contactActorIndex >= 0 && contactActorIndex < (int)hardcoded_actors.size())
-            ShowContactDialogue(hardcoded_actors[scene.GetContactActorIndexThisFrame()]);
+        bool contactValid;
+        int contactActorIndex = scene.TryGetContactActorIndexThisFrame(contactValid);
+        if (contactValid)
+            ShowContactDialogue(hardcoded_actors[contactActorIndex]);
 
-        const std::vector<int>& nearbyActorIndexVector = scene.GetNearbyActorIndexVectorThisFrame();
-        if (!nearbyActorIndexVector.empty())
+        bool nearbyValid;
+        const std::vector<int>& nearbyActorIndexVector = scene.TryGetNearbyActorIndexVectorThisFrame(nearbyValid);
+        if (nearbyValid)
         {
             for (auto& nearbyActorIndex : nearbyActorIndexVector)
             {

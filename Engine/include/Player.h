@@ -17,10 +17,15 @@ namespace MyEngine
         ~Player() override = default;
 
         int GetHealth() const { return _health; }
-        void SetHealth(int h) { _health = h; }
+        void TakeDamage(int damage) 
+        {
+            _health -= damage;
+            if (_health < 0)
+                _health = 0;
+        }
 
         int GetScore() const { return _score; }
-        void SetScore(int s) { _score = s; }
+        void IncreaseScore(int s) { _score += s; }
 
         glm::ivec2 GetPosition() const { return position; }
         void SetPosition(const glm::ivec2& position)
