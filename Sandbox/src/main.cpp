@@ -13,5 +13,7 @@ int main(int argc, char** argv) {
     
     engine.Run();
     
+    std::cout << "\nPress Enter to exit...";
+    std::cin.get();
     return 0;
 }
