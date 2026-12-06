@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+﻿cmake_minimum_required(VERSION 3.25)
 
 project(MyGameEngine)
 
@@ -12,6 +12,12 @@ else()
 endif()
 
 add_subdirectory(ThirdParty/glm)
+add_library(RapidJSON INTERFACE)
+
+target_include_directories(RapidJSON
+	INTERFACE
+		${CMAKE_CURRENT_SOURCE_DIR}/ThirdParty/rapidjson-1.1.0/include
+)
 
 add_subdirectory(Engine)
 add_subdirectory(Sandbox)

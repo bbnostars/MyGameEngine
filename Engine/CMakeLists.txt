@@ -35,4 +35,5 @@ target_sources(Engine
 target_link_libraries(Engine
   PUBLIC
     glm::glm
+    RapidJSON
 )
