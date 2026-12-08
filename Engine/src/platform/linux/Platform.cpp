@@ -1,5 +1,8 @@
 ﻿#include "error_code/FileError.h"
+#include "enum/FileMode.h"
+#include "platform/Platform.h"
 
+// linux平台
 namespace MyEngine
 {
     FILE* OpenFile(const fs::path& path, FileMode mode, std::error_code& ec)
