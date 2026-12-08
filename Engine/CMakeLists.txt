@@ -36,7 +36,7 @@ target_sources(Engine
       include/utils/EngineUtils.h 
       include/platform/Platform.h
       include/error_code/FileError.h
-)
+      include/enum/FileMode.h)
 
 if(WIN32)
   target_sources(Engine

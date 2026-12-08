@@ -1,6 +1,8 @@
 ﻿#include "platform/Platform.h"
 #include <Windows.h>
 #include "error_code/FileError.h"
+#include "enum/FileMode.h"
+#include <iostream>
 
 // Windows平台
 namespace MyEngine::Platform
@@ -25,5 +27,64 @@ namespace MyEngine::Platform
         }
 
         return fs::path{ buffer }.parent_path();
+    }
+
+    FILE* OpenFileByPath(const std::filesystem::path& path, FileMode mode, std::error_code& ec)
+    {
+        ec.clear();
+        const wchar_t* modeString = nullptr;
+
+        switch (mode)
+        {
+        case FileMode::Read:
+            modeString = L"r";
+            break;
+
+        case FileMode::Write:
+            modeString = L"w";
+            break;
+
+        case FileMode::Append:
+            modeString = L"a";
+            break;
+
+        case FileMode::ReadUpdate:
+            modeString = L"r+";
+            break;
+
+        case FileMode::WriteUpdate:
+            modeString = L"w+";
+            break;
+
+        case FileMode::AppendUpdate:
+            modeString = L"a+";
+            break;
+
+        case FileMode::ReadBinary:
+            modeString = L"rb";
+            break;
+
+        case FileMode::WriteBinary:
+            modeString = L"wb";
+            break;
+
+        case FileMode::AppendBinary:
+            modeString = L"ab";
+            break;
+        default:
+            modeString = L"r";
+            break;
+        }
+
+        FILE* filePointer = nullptr;
+        if (modeString)
+        {
+            errno_t err = _wfopen_s(&filePointer, path.c_str(), modeString);
+            ec = std::error_code(err, std::generic_category());
+            if (err)
+                return nullptr;
+        }
+
+        return filePointer;
     }
 }

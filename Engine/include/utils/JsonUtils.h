@@ -6,32 +6,23 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
-
+#include "platform/platform.h"
 
 namespace MyEngine
 {
     class JsonUtils
     {
-        static bool ReadJsonFromFile(const std::string& path, rapidjson::Document& outDocument)
+        static bool ReadJsonFromFile(const std::filesystem::path& path, rapidjson::Document& outDocument)
         {
-            FILE* filePointer = nullptr;
-#ifdef _WIN32
-            errno_t err = fopen_s(&filePointer, path.c_str(), "rb");
-            if (err != 0)
+            //FILE* filePointer = nullptr;
+            std::error_code ec;
+            FILE* filePointer = Platform::OpenFileByPath(path, FileMode::ReadBinary, ec);
+            if (ec)
             {
-                std::cerr << "Failed to open file, error: "
-                    << std::strerror(err) << std::endl;
+                std::cerr << ec.message() << std::endl;
                 return false;
             }
-#else
-            filePointer = fopen(path.c_str, "r")
-            if (filePointer == nullptr)
-            {
-                std::cerr << "Failed to open file, error: "
-                    << std::strerror(errno) << std::endl;
-                return false;
-            }
-#endif
+
             char buffer[65536];
             rapidjson::FileReadStream stream(filePointer, buffer, sizeof(buffer));
             outDocument.ParseStream(stream);
