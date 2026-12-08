@@ -13,6 +13,7 @@ target_sources(Engine
     src/Physics.cpp
     src/Renderer.cpp
     include/math/AABB.cpp
+    src/error_code/FileError.cpp
 
   PUBLIC
     FILE_SET HEADERS
@@ -30,7 +31,29 @@ target_sources(Engine
       include/InputMgr.h 
       include/Physics.h 
       include/Renderer.h 
-      include/enum/GameStatus.h)
+      include/enum/GameStatus.h 
+      include/utils/JsonUtils.h 
+      include/utils/EngineUtils.h 
+      include/platform/Platform.h
+      include/error_code/FileError.h
+)
+
+if(WIN32)
+  target_sources(Engine
+    PRIVATE
+      src/platform/windows/Platform.cpp  
+  )
+elseif(APPLE)
+  target_sources(Engine
+    PRIVATE
+      src/platform/macOS/Platform.cpp  
+  )
+elseif(UNIX)
+  target_sources(Engine
+    PRIVATE
+      src/platform/linux/Platform.cpp  
+  )
+endif()
 
 target_link_libraries(Engine
   PUBLIC
