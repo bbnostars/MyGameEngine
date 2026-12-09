@@ -14,6 +14,7 @@ namespace MyEngine
         GameMap _currentMap;
         ResourceMgr& _resourceMgr;
 
+        void InitCameraSize();
         void UpdateCurrentMap(const Scene& scene);
         void DrawCameraView(std::vector<char>& graphicsBuffer, const Scene& scene) const;
         void DrawGraphicsBuffer(MyEngine::Size& cameraSize, std::vector<char>& graphicsBuffer) const;
@@ -26,6 +27,7 @@ namespace MyEngine
     public:
         Renderer(ResourceMgr& resourceMgr);
 
+        void Initialze();
         void FirstRender(const Scene& scene);
         glm::ivec2 WorldToScreenTranslate(const glm::ivec2& worldPos) const;
         void ShowMessageInConfig(const char* configMemberKeyName) const;

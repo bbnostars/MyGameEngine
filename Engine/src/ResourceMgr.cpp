@@ -13,12 +13,9 @@ namespace MyEngine
 
     bool ResourceMgr::Initialize()
     {
-        bool isInitialized;
-
-        isInitialized = InitializeResources();
-        isInitialized = JsonUtils::ReadJsonFromFile(_resourcesPath / _gameConfigFileName, _gameConfigDocument);
-
-        return isInitialized;
+        return InitializeResources() &&
+               JsonUtils::ReadJsonFromFile(_resourcesPath / _gameConfigFileName, _gameConfigDocument) &&
+               JsonUtils::ReadJsonFromFile(_resourcesPath / _renderingConfigFileName, _renderingConfigDocument);
     }
 
     // 初始化资源路径
@@ -55,6 +52,18 @@ namespace MyEngine
         else if (!isValidPath)
         {
             std::cerr << "error: resources / game.config missing";
+            exit(0);
+        }
+
+        isValidPath = fs::exists(_resourcesPath / _renderingConfigFileName, ec);
+        if (ec)
+        {
+            std::cerr << "error: rendering.config" << ec.message() << std::endl;
+            return false;
+        }
+        else if (!isValidPath)
+        {
+            std::cerr << "error: resources / rendering.config missing";
             exit(0);
         }
 

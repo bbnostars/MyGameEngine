@@ -20,6 +20,7 @@ namespace MyEngine
             return _isInitialized;
         }
 
+        _renderer.Initialze();
         _renderer.FirstRender(_scene);
         _isInitialized = true;
 

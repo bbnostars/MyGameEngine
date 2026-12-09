@@ -2,12 +2,35 @@
 #include "math/AABB.h"
 #include "rapidjson/document.h"
 #include <iostream>
+#include "rapidjson/document.h"
 
 namespace MyEngine
 {
-    Renderer::Renderer(ResourceMgr& resourceMgr) : _camera(glm::ivec2(0, 0), { 13, 9 }), _resourceMgr(resourceMgr)
+    Renderer::Renderer(ResourceMgr& resourceMgr) : _camera(), _resourceMgr(resourceMgr)
     {
         std::memcpy(_currentMap, hardcoded_map, sizeof(hardcoded_map));
+    }
+
+    void Renderer::Initialze()
+    {
+        InitCameraSize();
+    }
+
+    void Renderer::InitCameraSize()
+    {
+        const rapidjson::Document& renderingConfig = _resourceMgr.GetRenderingConfig();
+
+        int width = 13;
+        int height = 9;
+        rapidjson::Value::ConstMemberIterator it = renderingConfig.FindMember("x_resolution");
+        if (it != renderingConfig.MemberEnd())
+            width = it->value.GetInt();
+
+        it = renderingConfig.FindMember("y_resolution");
+        if (it != renderingConfig.MemberEnd())
+            height = it->value.GetInt();
+
+        _camera.SetCameraSize(width, height);
     }
 
     glm::ivec2 Renderer::WorldToScreenTranslate(const glm::ivec2& worldPos) const
@@ -35,7 +58,7 @@ namespace MyEngine
     void Renderer::ShowMessageInConfig(const char* configMemberKeyName) const
     {
         const rapidjson::Document& gameconfig = _resourceMgr.GetGameConfig();
-        const auto& it = gameconfig.FindMember(configMemberKeyName);
+        rapidjson::Value::ConstMemberIterator it = gameconfig.FindMember(configMemberKeyName);
         if (it != gameconfig.MemberEnd())
         {
             std::cout << it->value.GetString();
