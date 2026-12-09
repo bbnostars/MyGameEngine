@@ -1,9 +1,11 @@
 ﻿#include "Renderer.h"
 #include "math/AABB.h"
+#include "rapidjson/document.h"
+#include <iostream>
 
 namespace MyEngine
 {
-    Renderer::Renderer() : _camera(glm::ivec2(0, 0), { 13, 9 })
+    Renderer::Renderer(ResourceMgr& resourceMgr) : _camera(glm::ivec2(0, 0), { 13, 9 }), _resourceMgr(resourceMgr)
     {
         std::memcpy(_currentMap, hardcoded_map, sizeof(hardcoded_map));
     }
@@ -23,9 +25,21 @@ namespace MyEngine
 
     void Renderer::FirstRender(const Scene& scene)
     {
-        ShowGameStartMessage();
+        ShowMessageInConfig("game_start_message");
+        std::cout << std::endl;
+
         UpdateCurrentMap(scene);
         RenderGraph(scene);
+    }
+
+    void Renderer::ShowMessageInConfig(const char* configMemberKeyName) const
+    {
+        const rapidjson::Document& gameconfig = _resourceMgr.GetGameConfig();
+        const auto& it = gameconfig.FindMember(configMemberKeyName);
+        if (it != gameconfig.MemberEnd())
+        {
+            std::cout << it->value.GetString();
+        }
     }
 
     // 读取当前场景下相机显示的内容到buffer，随后输出。

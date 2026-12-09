@@ -7,6 +7,7 @@
 #include "glm/vec2.hpp"
 #include "Physics.h"
 #include "Renderer.h"
+#include "ResourceMgr.h"
 #include <filesystem>
 
 namespace MyEngine 
@@ -17,14 +18,13 @@ namespace MyEngine
         bool _isRunning;
         bool _isInitialized;
 
+        ResourceMgr _resourceMgr;
         Scene _scene;
         InputMgr _inputMgr;
         Physics _physics;
         Renderer _renderer;
         void HandleGameStatus();
-        const std::string _resourcesDirectoryName = "resources";
-        std::filesystem::path _resourcesPath{};
-
+        
     public:
         ENGINE_API Engine();
         ENGINE_API bool Init();

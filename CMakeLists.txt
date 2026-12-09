@@ -14,6 +14,8 @@ endif()
 add_subdirectory(ThirdParty/glm)
 add_library(RapidJSON INTERFACE)
 
+
+
 target_include_directories(RapidJSON
 	INTERFACE
 		${CMAKE_CURRENT_SOURCE_DIR}/ThirdParty/rapidjson-1.1.0/include

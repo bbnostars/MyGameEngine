@@ -2,6 +2,8 @@
 
 target_compile_definitions(Engine PRIVATE ENGINE_EXPORT)
 target_compile_definitions(Engine PUBLIC GLM_ENABLE_EXPERIMENTAL)
+# 为了使用rapidjson
+target_compile_definitions(Engine PUBLIC _SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING)
 
 target_sources(Engine
   PRIVATE
@@ -14,6 +16,7 @@ target_sources(Engine
     src/Renderer.cpp
     include/math/AABB.cpp
     src/error_code/FileError.cpp
+    src/ResourceMgr.cpp
 
   PUBLIC
     FILE_SET HEADERS
@@ -36,7 +39,8 @@ target_sources(Engine
       include/utils/EngineUtils.h 
       include/platform/Platform.h
       include/error_code/FileError.h
-      include/enum/FileMode.h)
+      include/enum/FileMode.h 
+      include/ResourceMgr.h)
 
 if(WIN32)
   target_sources(Engine

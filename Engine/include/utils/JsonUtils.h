@@ -4,7 +4,6 @@
 #include "rapidjson/filereadstream.h"
 #include <filesystem>
 #include <cstdio>
-#include <cstdlib>
 #include <iostream>
 #include "platform/platform.h"
 
@@ -12,6 +11,7 @@ namespace MyEngine
 {
     class JsonUtils
     {
+    public:
         static bool ReadJsonFromFile(const std::filesystem::path& path, rapidjson::Document& outDocument)
         {
             //FILE* filePointer = nullptr;
@@ -35,7 +35,7 @@ namespace MyEngine
                 std::cout << "Reason: "
                     << rapidjson::GetParseError_En(errorCode)
                     << std::endl;
-                exit(0);
+                return false;
             }
 
             return true;

@@ -2,8 +2,8 @@
 #include "Camera.h"
 #include "Player.h"
 #include "Scene.h"
-#include <iostream>
 #include "types/MapSizeType.h"
+#include "ResourceMgr.h"
 
 namespace MyEngine
 {
@@ -12,6 +12,7 @@ namespace MyEngine
     private:
         Camera _camera;
         GameMap _currentMap;
+        ResourceMgr& _resourceMgr;
 
         void UpdateCurrentMap(const Scene& scene);
         void DrawCameraView(std::vector<char>& graphicsBuffer, const Scene& scene) const;
@@ -23,14 +24,11 @@ namespace MyEngine
         void ShowNearbyDialogue(const Actor& nearByActor) const;
         void ShowContactDialogue(const Actor& contactActor) const;
     public:
-        Renderer();
+        Renderer(ResourceMgr& resourceMgr);
 
         void FirstRender(const Scene& scene);
         glm::ivec2 WorldToScreenTranslate(const glm::ivec2& worldPos) const;
-        void ShowGameStartMessage() const
-        {
-            std::cout << game_start_message << std::endl;
-        }
+        void ShowMessageInConfig(const char* configMemberKeyName) const;
         void Update(const Scene& scene);
     };
 }
